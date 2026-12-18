@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "@/lib/router-compat";
 import { useAuth } from "@/hooks/useAuth";
 import { X, Smartphone } from "lucide-react";
+import { isNativeIosApp } from "@/lib/native-ios-marker";
 
 const STORAGE_KEY = "downloadRibbonDismissed";
 const DISMISS_TTL_MS = 24 * 60 * 60 * 1000;
@@ -40,6 +41,13 @@ export function DownloadRibbon() {
     // Only run in the browser.
     if (typeof window === "undefined") return;
 
+    // Inside the iPhone/iPad app the banner never shows, on any route, whatever was dismissed.
+    // The banner starts hidden, so deciding here means it is never painted first.
+    if (isNativeIosApp()) {
+      setVisible(false);
+      return;
+    }
+
     // Hide on the install page itself and in installed PWA mode.
     if (pathname === "/install") return;
     const standalone = window.matchMedia("(display-mode: standalone)").matches;
@@ -68,6 +76,7 @@ export function DownloadRibbon() {
   }, [pathname]);
 
   if (!visible) return null;
+  if (isNativeIosApp()) return null;
 
   // Never show the install banner on the install page itself (or sub-routes).
   if (pathname === "/install" || pathname.startsWith("/install/")) return null;
