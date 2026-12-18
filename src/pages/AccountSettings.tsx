@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Switch } from "@/components/ui/switch";
 import { QUIET_HOURS_SCHEDULE, isUkQuietHours } from "@/lib/quietHours";
 import { DeleteAccountDialog } from "@/components/DeleteAccountDialog";
+import { LegalSupportLinks } from "@/components/legal/LegalSupportLinks";
 
 export default function AccountSettingsPage() {
   const { user } = useAuth();
@@ -202,6 +203,8 @@ export default function AccountSettingsPage() {
           </p>
           <DeleteAccountDialog label="Delete My Account" />
         </section>
+
+        <LegalSupportLinks />
       </main>
     </AppLayout>
   );

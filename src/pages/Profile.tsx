@@ -12,6 +12,7 @@ import { Loader2, Copy, Upload } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { X } from "lucide-react";
 import { DeleteAccountDialog } from "@/components/DeleteAccountDialog";
+import { LegalSupportLinks } from "@/components/legal/LegalSupportLinks";
 import { isAppleUser, appleFullName, splitName } from "@/lib/apple-identity";
 
 const TAG_SUGGESTIONS = ["Barrister","Solicitor","Accountant","IFA","Funder","Property Consultant","Business Coach","Architect"];
@@ -299,6 +300,8 @@ export default function ProfilePage() {
           </p>
           <DeleteAccountDialog />
         </div>
+
+        <LegalSupportLinks className="mt-8" />
       </>
     </AppLayout>
   );

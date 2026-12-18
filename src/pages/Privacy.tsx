@@ -30,7 +30,7 @@ export default function PrivacyPage() {
             Privacy Policy – AJBN Network App
           </h1>
           <p className="text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">Last Updated:</span> September 2026
+            <span className="font-medium text-foreground">Last Updated:</span> December 2026
           </p>
         </header>
 
@@ -86,14 +86,20 @@ export default function PrivacyPage() {
             <li><strong>Your Profile:</strong> Name, job title, industry, company, bio</li>
             <li><strong>Contact Info (Private):</strong> Email and phone number — we keep these hidden from other users</li>
             <li><strong>Activity:</strong> Messages you send, connections you make</li>
-            <li><strong>Technical Data:</strong> Device type, app version, crash reports (to fix bugs)</li>
+            <li><strong>Visit Statistics:</strong> Our hosting platform records visits to the site (pages viewed, clicks and approximate country) so we can keep the service running well. We do not use crash-reporting, advertising or tracking tools.</li>
           </ul>
+          <p className="mt-3 text-foreground/90 leading-relaxed">
+            <strong>How we collect it:</strong> directly from you when you register, sign in (by email, Apple or Google), complete your profile and use the app.
+          </p>
+          <p className="mt-3 text-foreground/90 leading-relaxed">
+            <strong>Why we use it:</strong> to create and secure your account, verify and approve your membership, show your business profile to other approved members, deliver 1-2-1 messages, referrals and event bookings, send you service emails and notifications, respond to support requests, and review reports of offensive content. We do not use your data for advertising.
+          </p>
 
           <div className="mt-5 rounded-lg border border-border bg-muted/40 p-4">
             <p className="font-semibold text-foreground mb-2">We never collect:</p>
             <ul className="space-y-1.5 text-foreground/90 text-sm md:text-base">
               {[
-                "Your location",
+                "Your precise (GPS) location",
                 "Your contacts or calendar",
                 "Your photos or files (the only photo we store is the profile photo you choose in account settings — no event photo uploads)",
                 "Any data for ads or tracking",
@@ -160,7 +166,7 @@ export default function PrivacyPage() {
               ["Your email and phone are never shown publicly.", "They're masked — other users can only message you through the app."],
               ["Secure connections:", "All data travels encrypted (like your bank's website)."],
               ["No selling your data:", "We never sell, trade, or share your information for money."],
-              ["Your control:", "You can update, delete, or download your profile anytime in the app settings."],
+              ["Your control:", "You can update or delete your profile anytime in the app settings, and request a copy of your data by emailing support@ajbn.co.uk."],
             ].map(([bold, rest]) => (
               <li key={bold} className="flex items-start gap-2.5">
                 <Check className="w-5 h-5 mt-0.5 text-[hsl(var(--ajbn-teal))] shrink-0" aria-hidden="true" />
@@ -182,6 +188,18 @@ export default function PrivacyPage() {
             <li><strong>Our team</strong> — only to support you or fix technical issues</li>
             <li><strong>Legal authorities</strong> — only if required by law</li>
           </ul>
+          <h3 className="mt-5 font-semibold text-foreground">Service providers we use</h3>
+          <p className="mt-2 text-foreground/90 leading-relaxed">
+            We share data only with the providers that run the app for us:
+          </p>
+          <ul className="mt-3 space-y-2 text-foreground/90">
+            <li><strong>Supabase</strong> — account sign-in (authentication), database and file storage for your profile, messages and membership records</li>
+            <li><strong>Lovable</strong> — website and app hosting, visit statistics, sending service emails, and the AI Business Matcher</li>
+            <li><strong>Apple and Google</strong> — only if you choose to sign in with Apple or Google</li>
+          </ul>
+          <p className="mt-3 text-foreground/90 leading-relaxed">
+            Every third party we share data with must provide the same or equal protection of your data as set out in this policy, and may use it only to provide their service to us.
+          </p>
         </section>
 
         <hr className="my-10 border-border" />
@@ -204,7 +222,13 @@ export default function PrivacyPage() {
           </h2>
           <p className="text-foreground/90 leading-relaxed">You can:</p>
           <ul className="mt-3 space-y-2 text-foreground/90">
-            <li>Download a copy of your data</li>
+            <li>
+              Request a copy of your data by emailing{" "}
+              <a href="mailto:support@ajbn.co.uk" className="font-medium text-teal underline underline-offset-2 hover:text-teal/80">
+                support@ajbn.co.uk
+              </a>
+            </li>
+            <li>Withdraw your consent and delete your account anytime from Account Settings (Delete My Account), or by emailing us</li>
             <li>Edit or delete your profile anytime</li>
             <li>Change privacy settings for your visibility</li>
             <li>
@@ -230,7 +254,7 @@ export default function PrivacyPage() {
             <Baby className={ICON} aria-hidden="true" /> 9. Children's Privacy
           </h2>
           <p className="text-foreground/90 leading-relaxed">
-            This app is for professionals 16+. We don't knowingly collect data from children under 16.
+            Membership is for business professionals aged 18 or over. We do not knowingly collect data from anyone under 18.
           </p>
         </section>
 

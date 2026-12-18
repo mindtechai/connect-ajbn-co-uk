@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { ContactCards } from "@/components/landing/ContactCards";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { LifeBuoy } from "lucide-react";
 
 export default function ContactPage() {
   return (
@@ -32,6 +33,28 @@ export default function ContactPage() {
 
       <section className="py-20 flex-1" aria-labelledby="contact-leads-heading">
         <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
+          <section
+            aria-labelledby="app-support-heading"
+            className="mb-12 rounded-xl border-2 border-primary/30 bg-card p-6 shadow-sm"
+          >
+            <h2
+              id="app-support-heading"
+              className="flex items-center gap-2.5 text-xl md:text-2xl font-display font-bold text-primary mb-2"
+            >
+              <LifeBuoy className="w-6 h-6 shrink-0" aria-hidden="true" />
+              App Support &amp; Moderation
+            </h2>
+            <p className="text-foreground/90 leading-relaxed">
+              AJBN Connect app support, account help, or reporting offensive content:{" "}
+              <a
+                href="mailto:support@ajbn.co.uk"
+                className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
+              >
+                support@ajbn.co.uk
+              </a>
+            </p>
+          </section>
+
           <h2
             id="contact-leads-heading"
             className="text-2xl md:text-3xl font-display font-bold text-primary mb-8"

@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { AppleSignInButton } from "@/components/AppleSignInButton";
+import { LegalSupportLinks } from "@/components/legal/LegalSupportLinks";
 import { ReferrerCombobox } from "@/components/ReferrerCombobox";
 import { notifyNewSignup } from "@/lib/signup-notify.functions";
 
@@ -303,6 +304,11 @@ export default function LoginPage() {
               </div>
             </form>
           )}
+
+          {/* Phones: room to scroll the links clear of the floating referral pill. */}
+          <footer className="mt-8 border-t pt-4 pb-[calc(env(safe-area-inset-bottom)+9rem)] md:pb-0">
+            <LegalSupportLinks variant="footer" />
+          </footer>
         </div>
       </div>
     </div>
