@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { useAuth } from "@/hooks/useAuth";
 import { Link, useNavigate } from "@/lib/router-compat";
@@ -14,6 +14,8 @@ import { aiMatcherEnabledFor } from "@/lib/ai-matcher-flag";
 import { matchBusinessNeed, type MatchResult } from "@/lib/ai-matcher.functions";
 import { ServiceFilter } from "@/components/directory/ServiceFilter";
 import { useServiceTaxonomy } from "@/hooks/useServiceTaxonomy";
+import { Checkbox } from "@/components/ui/checkbox";
+import { AI_CONSENT_VERSION, AI_CONSENT_LABEL, AI_CONSENT_DISCLOSURE, consentStorageKey, parseConsentReceipt, type AIConsentReceipt } from "@/lib/ai-matcher-consent";
 
 const DISCLAIMER =
   "AI suggestions are not recommendations. Members must conduct their own due diligence and verify suitability before any business decision or referral. Provided for informational purposes only.";
@@ -29,19 +31,40 @@ export default function AiMatcherPage() {
   const [result, setResult] = useState<MatchResult | null>(null);
   const [searched, setSearched] = useState<string>("");
   const [reported, setReported] = useState<Record<string, boolean>>({});
+  const [agreement, setAgreement] = useState<{ userId: string; receipt: AIConsentReceipt } | null>(null);
+  const consent = agreement?.userId === user?.id ? agreement?.receipt ?? null : null;
+
+  useEffect(() => {
+    setAgreement(null);
+    if (!user) return;
+    try {
+      const receipt = parseConsentReceipt(localStorage.getItem(consentStorageKey(user.id)));
+      if (receipt) setAgreement({ userId: user.id, receipt });
+    } catch { /* Storage may be unavailable; require agreement for this visit. */ }
+  }, [user?.id]);
+
+  function setConsent(checked: boolean) {
+    if (!user) return;
+    const receipt: AIConsentReceipt | null = checked ? { version: AI_CONSENT_VERSION, acceptedAt: new Date().toISOString() } : null;
+    setAgreement(receipt ? { userId: user.id, receipt } : null);
+    try {
+      if (receipt) localStorage.setItem(consentStorageKey(user.id), JSON.stringify(receipt));
+      else localStorage.removeItem(consentStorageKey(user.id));
+    } catch { /* In-memory consent still works without browser storage. */ }
+  }
 
   const featureVisible = aiMatcherEnabledFor(user?.email ?? null);
   const canUse = !loading && !!user && isApprovedMember && featureVisible;
 
   async function onSubmit() {
-    if (!service || busy) return;
+    if (!service || busy || !consent) return;
     setBusy(true);
     setStage("Finding…");
     setResult(null);
     const nudge = setTimeout(() => setStage("Almost there…"), 2500);
     try {
       const res = await matchBusinessNeed({
-        data: { service, context: need.trim() || undefined },
+        data: { service, context: need.trim() || undefined, consent },
       });
       if (!res.ok) {
         toast.error(
@@ -145,8 +168,17 @@ export default function AiMatcherPage() {
           <p className="text-xs text-muted-foreground">{DISCLAIMER}</p>
         </div>
 
+        <div className="mt-4 rounded-xl border bg-card p-4 space-y-3">
+          <p id="ai-processing-disclosure" className="text-sm leading-relaxed text-muted-foreground">{AI_CONSENT_DISCLOSURE}</p>
+          <div className="flex items-start gap-3">
+            <Checkbox id="ai-processing-consent" checked={!!consent} disabled={busy} onCheckedChange={(checked) => setConsent(checked === true)} aria-describedby="ai-processing-disclosure" className="mt-1 shrink-0" />
+            <Label htmlFor="ai-processing-consent" className="cursor-pointer leading-relaxed">{AI_CONSENT_LABEL}</Label>
+          </div>
+          <Link to="/privacy" className="inline-block text-xs text-primary underline">Privacy Policy</Link>
+        </div>
+
         <div className="sticky bottom-[calc(env(safe-area-inset-bottom)+56px)] z-50 -mx-4 mt-3 border-t bg-background/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
-          <Button onClick={onSubmit} disabled={!service || busy} className="w-full sm:w-auto">
+          <Button onClick={onSubmit} disabled={!service || busy || !consent} className="w-full sm:w-auto">
             {busy ? <Loader2 size={16} className="mr-2 animate-spin" /> : null}
             {busy ? stage : "Find Matches"}
           </Button>

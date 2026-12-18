@@ -13,3 +13,10 @@
 - [x] Create the Android upload signing key and wire conditional release signing into Gradle and the GitHub Actions workflow
 - [ ] Add the four ANDROID_* repository secrets in GitHub, then run "Build Android AAB" to produce the signed bundle (blocked on user action)
 - [x] Restore always-visible Block and Report actions for normal members while preserving reviewer privacy mode
+
+## Current update
+- [x] Add versioned AI Matcher permission and verify no request before agreement.
+- [x] Update privacy with exact AI fields and accurate analytics/provider wording.
+- [x] Add BTG Begbies Traynor event for 25 February 2027, RSVP by 11 February.
+- [x] Verify mobile behaviour; prepared for one production publication.
+- [ ] Native-only analytics exclusion blocked by platform controls; retain analytics as described in revised scope.

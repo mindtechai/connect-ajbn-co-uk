@@ -86,13 +86,23 @@ export default function PrivacyPage() {
             <li><strong>Your Profile:</strong> Name, job title, industry, company, bio</li>
             <li><strong>Contact Info (Private):</strong> Email and phone number — we keep these hidden from other users</li>
             <li><strong>Activity:</strong> Messages you send, connections you make</li>
-            <li><strong>Visit Statistics:</strong> Our hosting platform records visits to the site (pages viewed, clicks and approximate country) so we can keep the service running well. We do not use crash-reporting, advertising or tracking tools.</li>
+            <li><strong>Visit Statistics:</strong> Lovable hosting analytics records pages viewed, clicks, referrers, approximate country, browser/operating system, device class, time on page, page-load performance and errors. This applies to the website and the published website loaded inside the iOS app, including native=ios. Analytics uses no analytics cookies or persistent device identifier and does not retain IP addresses or automatically attach member account IDs. Detailed analytics is retained for 90 days and daily summaries for one year. We do not use these statistics for advertising or cross-app tracking.</li>
           </ul>
           <p className="mt-3 text-foreground/90 leading-relaxed">
             <strong>How we collect it:</strong> directly from you when you register, sign in (by email, Apple or Google), complete your profile and use the app.
           </p>
           <p className="mt-3 text-foreground/90 leading-relaxed">
             <strong>Why we use it:</strong> to create and secure your account, verify and approve your membership, show your business profile to other approved members, deliver 1-2-1 messages, referrals and event bookings, send you service emails and notifications, respond to support requests, and review reports of offensive content. We do not use your data for advertising.
+          </p>
+          <h3 className="mt-5 font-semibold text-foreground">AI Business Matcher — your choice</h3>
+          <p className="mt-2 text-foreground/90 leading-relaxed">
+            Only after you explicitly agree, Find Matches sends your selected service category, any text you enter, and up to 60 shortlisted directory listings to Google Gemini via the Lovable AI Gateway. Listing fields are the listing reference (which may contain a member or company ID), listing type, contact name, business name, job title, service tags, city and short bio. Visible directory profile fields may therefore be processed when another member uses the matcher.
+          </p>
+          <p className="mt-3 text-foreground/90 leading-relaxed">
+            Your account name, email and phone are not automatically added to the request. Private messages and directory email/phone details are not sent. Anything you type is sent, so do not enter private contact details or sensitive information. We store your service/context with your member ID for request limits. Your dated, versioned permission is remembered on this browser for your account; you can withdraw it by unticking the checkbox. Material disclosure changes require renewed agreement.
+          </p>
+          <p className="mt-3 text-foreground/90 leading-relaxed">
+            Google states that prompts and responses under its paid Gemini API terms are not used for training or improving its products. This is not a zero-retention guarantee: provider safety monitoring and service logs may retain data. See <a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener noreferrer" className="underline">Google's Gemini API terms</a>. AI suggestions are not recommendations; members must conduct their own due diligence.
           </p>
 
           <div className="mt-5 rounded-lg border border-border bg-muted/40 p-4">
@@ -195,7 +205,7 @@ export default function PrivacyPage() {
           <ul className="mt-3 space-y-2 text-foreground/90">
             <li><strong>Supabase</strong> — account sign-in (authentication), database and file storage for your profile, messages and membership records</li>
             <li><strong>Lovable</strong> — website and app hosting, visit statistics, sending service emails, and the AI Business Matcher</li>
-            <li><strong>Apple and Google</strong> — only if you choose to sign in with Apple or Google</li>
+            <li><strong>Apple and Google</strong> — if you choose their sign-in methods; Google Gemini also processes the AI Business Matcher fields described above via the Lovable AI Gateway, after your explicit agreement</li>
           </ul>
           <p className="mt-3 text-foreground/90 leading-relaxed">
             Every third party we share data with must provide the same or equal protection of your data as set out in this policy, and may use it only to provide their service to us.

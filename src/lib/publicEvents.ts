@@ -34,6 +34,22 @@ export type EventItem = {
 
 export const EVENTS: EventItem[] = [
   {
+    id: "btg-begbies-traynor-2027-02-25",
+    kind: "networking",
+    title: "AJBN Members Event Hosted by BTG Begbies Traynor",
+    date: "2027-02-25T18:00:00Z",
+    endDate: "2027-02-25T21:00:00Z",
+    timeLabel: "6:00pm – 9:00pm",
+    location: "Level 33, One Canada Square, London, E14 5AB",
+    description: "Join fellow AJBN members for an evening hosted by BTG Begbies Traynor. Drinks and food will be provided. Please RSVP by 11th February 2027.",
+    ctaLabel: "RSVP",
+    ctaHref: "mailto:russell@ajbn.co.uk?subject=RSVP%3A%20BTG%20Begbies%20Traynor%20-%2025%20February%202027",
+    highlights: ["Drinks and food will be provided", "Please RSVP by 11th February 2027"],
+    hostName: "Hosted by BTG Begbies Traynor",
+    hostWebsiteLabel: "www.btguk.com",
+    hostWebsiteUrl: "https://www.btguk.com",
+  },
+  {
     id: "members-evening-2026-07-09",
     kind: "networking",
     title: "AJBN Members' Evening",

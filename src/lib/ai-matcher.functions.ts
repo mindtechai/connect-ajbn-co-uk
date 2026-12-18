@@ -1,12 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { aiMatcherEnabledFor } from "./ai-matcher-flag";
-
-const Schema = z.object({
-  service: z.string().min(2).max(120),
-  context: z.string().max(1200).optional(),
-});
+import { MatcherInputSchema } from "./ai-matcher-consent";
 
 const RATE_LIMIT = 5; // requests per hour per member
 const MAX_CANDIDATES_IN_PROMPT = 60;
@@ -74,7 +69,7 @@ function normalizeCompanyName(name: string | null | undefined): string {
  */
 export const matchBusinessNeed = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data) => Schema.parse(data))
+  .inputValidator((data) => MatcherInputSchema.parse(data))
   .handler(async ({ data, context }) => {
     const { data: profile } = await context.supabase
       .from("profiles")
