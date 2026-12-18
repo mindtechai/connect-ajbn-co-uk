@@ -152,6 +152,10 @@ export default function PrivacyPage() {
                   ["Photos or Videos", "Yes", "No", "App Functionality — profile photos via Camera/Photo Library"],
                   ["Other User Content", "Yes", "No", "App Functionality — business profile, referrals, events"],
                   ["User ID", "Yes", "No", "App Functionality — member account ID gating full access"],
+                  ["Usage Data / Product Interaction", "No", "No", "Analytics — page visits and clicks"],
+                  ["Location / Coarse Location", "No", "No", "Analytics — approximate country"],
+                  ["Diagnostics / Performance Data", "No", "No", "Analytics — page-load duration"],
+                  ["Diagnostics / Other Diagnostic Data", "No", "No", "Analytics — browser/OS type, device class and errors"],
                 ].map(([type, linked, tracking, purpose], i) => (
                   <tr key={type} className={i % 2 === 1 ? "bg-muted/30" : "bg-background"}>
                     <td className="px-4 py-3 font-medium">{type}</td>
